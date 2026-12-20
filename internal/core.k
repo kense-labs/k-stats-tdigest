@@ -1,0 +1,11 @@
+namespace core;
+
+import std;
+
+fn sort_vals(a: f64[:], n: i64) {
+    for i in 0..n {
+        for j in (i + 1)..n {
+            if a[j] < a[i] { let t = a[i]; a[i] = a[j]; a[j] = t; }
+        }
+    }
+}

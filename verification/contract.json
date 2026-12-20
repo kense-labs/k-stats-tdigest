@@ -1,0 +1,8 @@
+{
+  "scope": "有序加权质心压缩（t-digest 风格分位摘要），在预算上限内合并邻近质心并严格保持总权重与加权均值守恒。",
+  "domain": "质心上限预算与样本数量共 24 组状态。",
+  "mutant": [
+    "    if n < 1 || n > 32 || max_centroids < 1 || max_centroids > 16 {",
+    "    if n < 1 || n > 32 || max_centroids < 1 || max_centroids >= 16 {"
+  ]
+}
