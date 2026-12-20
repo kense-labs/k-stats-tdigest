@@ -1,4 +1,4 @@
-namespace core;
+namespace stats_tdigest_core;
 
 import std;
 

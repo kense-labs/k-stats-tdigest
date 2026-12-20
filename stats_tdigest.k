@@ -1,7 +1,7 @@
 namespace stats_tdigest;
 
 import std;
-import .internal.core;
+import .internal.stats_tdigest_core;
 
 struct DigestSummary {
     ok:            bool    = false,
@@ -25,7 +25,7 @@ fn compress_quantiles(xs: const f64[:], max_centroids: i64) -> DigestSummary {
     }
     var buf: f64[32] = [0.0; 32];
     for i in 0..n { buf[i] = xs[i]; }
-    core::sort_vals(buf[..], n);
+    stats_tdigest_core::sort_vals(buf[..], n);
     let k = if n < max_centroids { n } else { max_centroids };
     var out = DigestSummary { ok: true, rc: 0, centroids: k, .. };
     var wsum = 0.0;
