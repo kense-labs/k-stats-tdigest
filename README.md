@@ -1,6 +1,6 @@
 # k-stats-tdigest
 
-K1659 · 分位摘要 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1659 · 分位摘要 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 有序加权质心压缩（t-digest 风格分位摘要），在预算上限内合并邻近质心并严格保持总权重与加权均值守恒。
 
@@ -11,7 +11,7 @@ K1659 · 分位摘要 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import stats_tdigest;`：
 
 ```sh
-k add kense-labs/k-stats-tdigest --version "^0.1.0"
+k add kense-labs/k-stats-tdigest --version "^0.1.1"
 k lock
 k audit
 ```
