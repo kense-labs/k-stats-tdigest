@@ -13,12 +13,12 @@ struct DigestSummary {
     weights:       f64[16] = [0.0; 16],
 }
 
-fn tdigest_diagnostic(rc: i64) -> const u8[:] {
+inline fn tdigest_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid sample size or centroid budget";
 }
 
-fn compress_quantiles(xs: const f64[:], max_centroids: i64) -> DigestSummary {
+inline fn compress_quantiles(xs: const f64[:], max_centroids: i64) -> DigestSummary {
     let n = xs.len;
     if n < 1 || n > 32 || max_centroids < 1 || max_centroids > 16 {
         return DigestSummary { ok: false, rc: 1, .. };
@@ -35,7 +35,7 @@ fn compress_quantiles(xs: const f64[:], max_centroids: i64) -> DigestSummary {
         let end = ((c + 1) * n) / k;
         var s = 0.0;
         let cnt = end - start;
-        for i in start..end { s += buf[i]; }
+        for i in start..end { s += buf[i & 31]; }
         let w = cnt * 1.0;
         let m = s / w;
         out.means[c] = m;
